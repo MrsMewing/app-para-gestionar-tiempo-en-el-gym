@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gym Timer</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --primary: #38bdf8;
+      --success: #22c55e;
+      --danger: #ef4444;
+      --text: #e5e7eb;
+      --muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      padding: 16px;
+    }
+
+    /* HOME */
+    .home {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      gap: 20px;
+    }
+
+    .home h1 {
+      font-size: 2.2rem;
+      letter-spacing: 2px;
+    }
+
+    .home p {
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .home-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      width: 100%;
+      max-width: 320px;
+    }
+
+    .home-btn {
+      padding: 18px;
+      border-radius: 16px;
+      font-size: 1rem;
+      font-weight: bold;
+      border: none;
+      cursor: pointer;
+    }
+
+    .home-btn.primary {
+      background: var(--primary);
+      color: #020617;
+    }
+
+    .home-btn.secondary {
+      background: #334155;
+      color: var(--text);
+    }
+
+    /* HEADER */
+    header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    header h1 {
+      font-size: 1.6rem;
+      letter-spacing: 1px;
+    }
+
+    header p {
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .timer {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+      margin-bottom: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.3);
+    }
+
+    .timer .label {
+      color: var(--muted);
+      font-size: .9rem;
+      margin-bottom: 8px;
+    }
+
+    .timer .time {
+      font-size: 3rem;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    .exercise-card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 16px;
+      border-left: 6px solid var(--primary);
+    }
+
+    .exercise-card.inactive {
+      opacity: .6;
+      border-left-color: transparent;
+    }
+
+    .exercise-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .exercise-header h2 {
+      font-size: 1.2rem;
+    }
+
+    .badge {
+      background: var(--primary);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: .75rem;
+      color: #020617;
+      font-weight: bold;
+    }
+
+    .exercise-info {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      font-size: .9rem;
+      margin-bottom: 12px;
+    }
+
+    .exercise-info span {
+      color: var(--muted);
+    }
+
+    .status {
+      font-weight: bold;
+      margin-bottom: 12px;
+    }
+
+    .status.rest {
+      color: var(--primary);
+    }
+
+    .buttons {
+      display: flex;
+      gap: 12px;
+    }
+
+    button {
+      flex: 1;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      font-size: .95rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .btn-secondary {
+      background: #334155;
+      color: var(--text);
+    }
+
+    .btn-primary {
+      background: var(--success);
+      color: #022c22;
+    }
+
+    .summary {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 16px;
+      margin-top: 20px;
+    }
+
+    .summary h3 {
+      margin-bottom: 10px;
+    }
+
+    .summary ul {
+      list-style: none;
+      font-size: .9rem;
+    }
+
+    .summary li {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      color: var(--muted);
+    }
+
+    @media (min-width: 600px) {
+      body {
+        max-width: 480px;
+        margin: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PANTALLA PRINCIPAL -->
+  <section class="home">
+    <h1>GYM TIMER</h1>
+    <p>Gestiona tu tiempo de entrenamiento</p>
+
+    <div class="home-buttons">
+      <button class="home-btn primary">🏋️ Seleccionar rutina</button>
+      <button class="home-btn secondary">➕ Añadir rutina</button>
+    </div>
+  </section>
+
+  <!-- HEADER ENTRENAMIENTO -->
+  <header class="hidden">
+    <h1>GYM TIMER</h1>
+    <p>Entrenamiento de hoy</p>
+  </header>
+
+  <section class="timer">
+    <div class="label">DESCANSO</div>
+    <div class="time">00:45</div>
+  </section>
+
+  <section class="exercise-card">
+    <div class="exercise-header">
+      <h2>💪 Press Banca</h2>
+      <span class="badge">ACTIVO</span>
+    </div>
+
+    <div class="exercise-info">
+      <div><span>Serie:</span> 2 / 4</div>
+      <div><span>Peso:</span> 70 kg</div>
+      <div><span>Reps:</span> 10</div>
+      <div><span>Descanso:</span> 60s</div>
+    </div>
+
+    <div class="status rest">Estado: DESCANSANDO</div>
+
+    <div class="buttons">
+      <button class="btn-secondary">⏸ Pausar</button>
+      <button class="btn-primary">▶ Siguiente serie</button>
+    </div>
+  </section>
+
+  <section class="exercise-card inactive">
+    <div class="exercise-header">
+      <h2>🏋️ Sentadilla</h2>
+    </div>
+    <div class="exercise-info">
+      <div><span>Series:</span> 4</div>
+      <div><span>Descanso:</span> 90s</div>
+    </div>
+  </section>
+
+  <section class="exercise-card inactive">
+    <div class="exercise-header">
+      <h2>🦵 Curl Bíceps</h2>
+    </div>
+    <div class="exercise-info">
+      <div><span>Series:</span> 3</div>
+      <div><span>Descanso:</span> 45s</div>
+    </div>
+  </section>
+
+  <section class="summary">
+    <h3>📊 Resumen</h3>
+    <ul>
+      <li><span>Series hechas</span><strong>6</strong></li>
+      <li><span>Tiempo entrenando</span><strong>25 min</strong></li>
+      <li><span>Tiempo descansando</span><strong>17 min</strong></li>
+    </ul>
+  </section>
+
+  <script src="javascript.js"></script>
+</body>
+</html>
