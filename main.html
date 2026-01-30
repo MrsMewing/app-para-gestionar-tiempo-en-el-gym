@@ -219,6 +219,67 @@
       color: var(--muted);
     }
 
+    /* CREAR RUTINA */
+    .create-routine h2 {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      padding: 16px;
+      border-radius: 16px;
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-size: .85rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      border: none;
+      background: #020617;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .full {
+      width: 100%;
+      margin-top: 8px;
+    }
+
+    .exercise-item {
+      background: #020617;
+      padding: 12px;
+      border-radius: 12px;
+      margin-bottom: 10px;
+    }
+
+    .exercise-item p {
+      font-size: .85rem;
+      color: var(--muted);
+      margin: 6px 0;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+      width: 100%;
+      margin-top: 6px;
+    }
+
     @media (min-width: 600px) {
       body {
         max-width: 480px;
@@ -237,6 +298,65 @@
     <div class="home-buttons">
       <button class="home-btn primary">🏋️ Seleccionar rutina</button>
       <button class="home-btn secondary">➕ Añadir rutina</button>
+    </div>
+  </section>
+
+  <!-- CREAR RUTINA -->
+  <section class="create-routine hidden">
+    <h2>➕ Crear rutina</h2>
+
+    <div class="card">
+      <label>Nombre de la rutina</label>
+      <input type="text" placeholder="Ej: Pecho y tríceps" />
+    </div>
+
+    <div class="card">
+      <h3>Agregar ejercicio</h3>
+
+      <label>Nombre</label>
+      <input type="text" placeholder="Ej: Press banca" />
+
+      <div class="grid">
+        <div>
+          <label>Series</label>
+          <input type="number" placeholder="4" />
+        </div>
+        <div>
+          <label>Reps</label>
+          <input type="number" placeholder="10" />
+        </div>
+        <div>
+          <label>Peso</label>
+          <input type="number" placeholder="70" />
+        </div>
+        <div>
+          <label>Descanso (s)</label>
+          <input type="number" placeholder="60" />
+        </div>
+      </div>
+
+      <button class="btn-primary full">➕ Añadir ejercicio</button>
+    </div>
+
+    <div class="card">
+      <h3>Ejercicios añadidos</h3>
+
+      <div class="exercise-item">
+        <strong>Press banca</strong>
+        <p>4 series · 10 reps · 70 kg · 60s</p>
+        <button class="btn-danger">🗑 Eliminar</button>
+      </div>
+
+      <div class="exercise-item">
+        <strong>Fondos</strong>
+        <p>3 series · 12 reps · Peso corporal · 45s</p>
+        <button class="btn-danger">🗑 Eliminar</button>
+      </div>
+    </div>
+
+    <div class="buttons">
+      <button class="btn-danger">🧹 Borrar todo</button>
+      <button class="btn-primary">💾 Crear rutina</button>
     </div>
   </section>
 
