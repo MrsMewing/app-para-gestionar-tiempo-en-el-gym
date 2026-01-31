@@ -1,3 +1,5 @@
+import { añadir_nuevo_ejercicio_a_rutina } from "./funciones-de-crear-rutina.js";
+
 document.addEventListener("DOMContentLoaded", () => {
     const home = document.querySelector(".home");
     const otherSections = document.querySelectorAll(
@@ -8,7 +10,7 @@ document.addEventListener("DOMContentLoaded", () => {
     otherSections.forEach(section => section.classList.add("hidden"));
 });
 
-  document.querySelector(".home-btn").addEventListener("click", () => {
+document.querySelector(".home-btn").addEventListener("click", () => {
     const seccion_principal = document.querySelector(".home");
     const otras_secciones = document.querySelectorAll(
       "header, .timer, .exercise-card, .summary"
@@ -19,4 +21,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const seccion_añadir_rutina = document.querySelector(".create-routine");
     seccion_añadir_rutina.classList.remove("hidden");
-  })
+})
+
+document.querySelector(".btn-primary").addEventListener("click", () => {
+  añadir_nuevo_ejercicio_a_rutina();
+});
