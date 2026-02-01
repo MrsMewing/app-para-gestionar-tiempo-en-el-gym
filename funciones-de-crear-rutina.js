@@ -45,4 +45,11 @@ export function añadir_nuevo_ejercicio_a_rutina(){
     informacion_del_ejercicio.appendChild(boton_para_eleminar_ejercicio);
 
     lista_de_ejercicios.appendChild(informacion_del_ejercicio);
+
+
+    input_nombre_ejercicio.value = "";
+    input_cantidad_de_series.value = "";
+    input_cantidad_de_reps.value = "";
+    input_cantidad_de_peso.value = "";
+    input_tiempo_de_descanso.value = "";
 }
