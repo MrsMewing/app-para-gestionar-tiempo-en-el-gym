@@ -6,10 +6,10 @@ const input_cantidad_de_reps = document.querySelector(".input-cantidad-de-reps")
 const input_cantidad_de_peso = document.querySelector(".input-cantidad-de-peso");
 const input_tiempo_de_descanso = document.querySelector(".input-tiempo-de-descanso");
 
-const boton_para_añadir_ejercicio_a_rutina = document.querySelector("btn-primary full");
+export const boton_para_añadir_ejercicio_a_rutina = document.getElementById("boton-para-añadir-ejercicio-a-rutina");
 
 const boton_para_borrar_rutina = document.querySelector(".btn-danger");
-const boton_para_crear_rutina = document.querySelector(".btn-primary");
+export const boton_para_crear_rutina = document.getElementById("boton-para-crear-rutina");
 
 const lista_de_ejercicios = document.getElementById("contenedor-de-ejercicios");
 
@@ -37,6 +37,7 @@ export function añadir_nuevo_ejercicio_a_rutina(){
     datos_del_ejercicio.innerText = `${cantidad_de_series} series · ${cantidad_de_reps} reps · ${cantidad_de_peso} lb · ${tiempo_de_descanso}s`;
 
     const boton_para_eleminar_ejercicio = document.createElement("button");
+    boton_para_eleminar_ejercicio.onclick = function(evento){ evento.target.parentNode.remove()}
     boton_para_eleminar_ejercicio.innerText = "🗑 Eliminar";
     boton_para_eleminar_ejercicio.setAttribute("class", "btn-danger");
 
@@ -45,7 +46,6 @@ export function añadir_nuevo_ejercicio_a_rutina(){
     informacion_del_ejercicio.appendChild(boton_para_eleminar_ejercicio);
 
     lista_de_ejercicios.appendChild(informacion_del_ejercicio);
-
 
     input_nombre_ejercicio.value = "";
     input_cantidad_de_series.value = "";

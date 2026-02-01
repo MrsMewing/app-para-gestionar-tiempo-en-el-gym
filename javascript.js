@@ -1,4 +1,4 @@
-import { añadir_nuevo_ejercicio_a_rutina } from "./funciones-de-crear-rutina.js";
+import { añadir_nuevo_ejercicio_a_rutina, boton_para_añadir_ejercicio_a_rutina, boton_para_crear_rutina} from "./funciones-de-crear-rutina.js";
 
 document.addEventListener("DOMContentLoaded", () => {
     const home = document.querySelector(".home");
@@ -23,6 +23,6 @@ document.querySelector(".home-btn").addEventListener("click", () => {
     seccion_añadir_rutina.classList.remove("hidden");
 })
 
-document.querySelector(".btn-primary").addEventListener("click", () => {
+boton_para_añadir_ejercicio_a_rutina.addEventListener("click", () => {
   añadir_nuevo_ejercicio_a_rutina();
 });
