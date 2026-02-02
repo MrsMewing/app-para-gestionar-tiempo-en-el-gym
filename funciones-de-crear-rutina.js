@@ -13,7 +13,7 @@ export const boton_para_crear_rutina = document.getElementById("boton-para-crear
 
 const lista_de_ejercicios = document.getElementById("contenedor-de-ejercicios");
 
-let ejercicios_añadidos_a_rutina = [];
+export let ejercicios_añadidos_a_rutina = [];
 
 export function añadir_nuevo_ejercicio_a_rutina(){
     const nombre_ejercicio = input_nombre_ejercicio.value.trim();

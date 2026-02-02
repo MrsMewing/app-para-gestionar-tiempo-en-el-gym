@@ -1,4 +1,5 @@
-import { añadir_nuevo_ejercicio_a_rutina, boton_para_añadir_ejercicio_a_rutina, boton_para_crear_rutina} from "./funciones-de-crear-rutina.js";
+import { añadir_nuevo_ejercicio_a_rutina, boton_para_añadir_ejercicio_a_rutina, boton_para_crear_rutina, ejercicios_añadidos_a_rutina} from "./funciones-de-crear-rutina.js";
+import {} from "./funciones_de_base_de_datos.js"
 
 document.addEventListener("DOMContentLoaded", () => {
     const home = document.querySelector(".home");
@@ -24,5 +25,9 @@ document.querySelector(".home-btn").addEventListener("click", () => {
 })
 
 boton_para_añadir_ejercicio_a_rutina.addEventListener("click", () => {
-  añadir_nuevo_ejercicio_a_rutina();
+  añadir_nuevo_ejercicio_a_rutina(); //funcion por defecto que la dependencia expone y se puede acceder directamente a ella
 });
+
+boton_para_crear_rutina.addEventListener("click",  () => {
+  
+})
