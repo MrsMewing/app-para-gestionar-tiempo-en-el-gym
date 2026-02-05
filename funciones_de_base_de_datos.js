@@ -1,9 +1,15 @@
 import { iniciar_animacion_de_espera, detener_animacion_de_espera } from "./animacion_de_espera.js"
+import { limpiar_seccion_de_rutinas } from "./funciones-de-crear-rutina.js"
 
 iniciar_animacion_de_espera();
 
 const solicitud_de_apertura_de_db = window.indexedDB.open("db_de_rutinas", 1);
 let base_de_datos_de_app_web = null;
+
+//se activa el evento si algo salio mal (muy raro de que pase, se activaria talvez si la version de la db no coindice con la guardada en memoria)
+solicitud_de_apertura_de_db.onerror = () => {
+    alert("Ocurrio un error al intentar abrir la base de datos");
+}
 
 //el evento se activa cuando se crea una nueva db o se actualiza la version
 solicitud_de_apertura_de_db.onupgradeneeded = (event) => {
@@ -11,7 +17,7 @@ solicitud_de_apertura_de_db.onupgradeneeded = (event) => {
 
     let rutinas = base_de_datos_de_app_web.createObjectStore("rutinas", {autoIncrement: true});
 
-    let indice_de_rutina = rutinas.createIndex("nombre_de_rutina", "nombre_de_rutina", {unique: true})
+    rutinas.createIndex("nombre_de_rutina", "nombre_de_rutina", {unique: true});
 }
 
 //se activa el evento si todo sale correctamente y se abrio la db
@@ -21,7 +27,23 @@ solicitud_de_apertura_de_db.onsuccess = (event) => {
     setTimeout(detener_animacion_de_espera, 1500);
 }
 
-//se activa el evento si algo salio mal (muy raro de que pase, se activaria talvez si la version de la db no coindice con la guardada en memoria)
-solicitud_de_apertura_de_db.onerror = () => {
-    alert("Ocurrio un error al intentar abrir la base de datos");
+export function guardar_rutina_en_db(rutina_completa){
+    iniciar_animacion_de_espera();
+
+    let transaccion = base_de_datos_de_app_web.transaction(["rutinas"], "readwrite",);
+
+    const almacen_de_rutinas = transaccion.objectStore("rutinas");
+
+    const solicitud_para_añadir_datos_a_almacen = almacen_de_rutinas.add(rutina_completa);
+
+    solicitud_para_añadir_datos_a_almacen.onsuccess = () => {
+        detener_animacion_de_espera();
+        limpiar_seccion_de_rutinas();
+        alert("Datos guardados correctamente");
+    }
+    solicitud_para_añadir_datos_a_almacen.onerror = (evento) => {
+        detener_animacion_de_espera();
+        alert("Ocurrio un error al guardar los datos " + evento);
+        console.log(evento);
+    }
 }

@@ -1,5 +1,5 @@
-import { añadir_nuevo_ejercicio_a_rutina, boton_para_añadir_ejercicio_a_rutina, boton_para_crear_rutina, ejercicios_añadidos_a_rutina} from "./funciones-de-crear-rutina.js";
-import {} from "./funciones_de_base_de_datos.js"
+import { añadir_nuevo_ejercicio_a_rutina, boton_para_añadir_ejercicio_a_rutina, boton_para_guardar_rutina, boton_para_borrar_rutina, ejercicios_añadidos_a_rutina, limpiar_seccion_de_rutinas} from "./funciones-de-crear-rutina.js";
+import {guardar_rutina_en_db} from "./funciones_de_base_de_datos.js"
 
 document.addEventListener("DOMContentLoaded", () => {
     const home = document.querySelector(".home");
@@ -11,7 +11,7 @@ document.addEventListener("DOMContentLoaded", () => {
     otherSections.forEach(section => section.classList.add("hidden"));
 });
 
-document.querySelector(".home-btn").addEventListener("click", () => {
+document.querySelector(".home-btn.secondary").addEventListener("click", () => {
     const seccion_principal = document.querySelector(".home");
     const otras_secciones = document.querySelectorAll(
       "header, .timer, .exercise-card, .summary"
@@ -25,9 +25,21 @@ document.querySelector(".home-btn").addEventListener("click", () => {
 })
 
 boton_para_añadir_ejercicio_a_rutina.addEventListener("click", () => {
-  añadir_nuevo_ejercicio_a_rutina(); //funcion por defecto que la dependencia expone y se puede acceder directamente a ella
+  añadir_nuevo_ejercicio_a_rutina();
 });
 
-boton_para_crear_rutina.addEventListener("click",  () => {
-  
+boton_para_guardar_rutina.addEventListener("click",  () => {
+  const nombre_de_rutina = document.querySelector(".input-nombre-de-rutina").value.trim();
+
+  if (!nombre_de_rutina) {
+    alert("EL nombre de la rutina no puede estar vacia");
+    return null;
+  };
+
+  const rutina_completa = {nombre_de_rutina: nombre_de_rutina, ejercicios: ejercicios_añadidos_a_rutina};
+  guardar_rutina_en_db(rutina_completa);
+})
+
+boton_para_borrar_rutina.addEventListener("click", () => {
+  limpiar_seccion_de_rutinas();
 })
