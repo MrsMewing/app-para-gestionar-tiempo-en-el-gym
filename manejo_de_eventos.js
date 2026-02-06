@@ -1,17 +1,26 @@
 import { añadir_nuevo_ejercicio_a_rutina, boton_para_añadir_ejercicio_a_rutina, boton_para_guardar_rutina, boton_para_borrar_rutina, ejercicios_añadidos_a_rutina, limpiar_seccion_de_rutinas} from "./funciones-de-crear-rutina.js";
 import {guardar_rutina_en_db} from "./funciones_de_base_de_datos.js"
 
-const boton_para_cerrar_seccion_creacion_de_rutina = document.querySelector(".boton-x");
+const boton_para_cerrar_seccion_creacion_de_rutina = document.querySelector(".boton-x-seccion-para-crear-rutina");
+const boton_para_cerrar_seccion_de_rutinas_guardadas = document.querySelector(".boton-x-seccion-de-rutinas-guardadas");
 
 document.addEventListener("DOMContentLoaded", () => {
     const home = document.querySelector(".home");
     const otherSections = document.querySelectorAll(
-      "header, .timer, .exercise-card, .summary"
+      "header, .timer, .exercise-card, .summary, .seccion-de-rutinas-guardadas"
     );
 
     home.classList.remove("hidden");
     otherSections.forEach(section => section.classList.add("hidden"));
 });
+
+document.querySelector(".home-btn.primary").addEventListener("click", () => {
+  const seccion_principal = document.querySelector(".home");
+  seccion_principal.classList.add("hidden");
+
+  const seccion_de_rutinas_guadadas = document.querySelector(".seccion-de-rutinas-guardadas");
+  seccion_de_rutinas_guadadas.classList.remove("hidden");
+})
 
 document.querySelector(".home-btn.secondary").addEventListener("click", () => {
     const seccion_principal = document.querySelector(".home");
@@ -38,6 +47,15 @@ boton_para_cerrar_seccion_creacion_de_rutina.addEventListener("click", () => {
 
   //los demas elementos siguien ocultos, solo quitamos una seccion y mostramos la seccion principal
 });
+
+boton_para_cerrar_seccion_de_rutinas_guardadas.addEventListener("click", () => {
+  const seccion_de_rutinas_guadadas = document.querySelector(".seccion-de-rutinas-guardadas");
+  seccion_de_rutinas_guadadas.classList.add("hidden");
+
+  const seccion_principal = document.querySelector(".home");
+  seccion_principal.classList.remove("hidden");
+  
+})
 
 boton_para_añadir_ejercicio_a_rutina.addEventListener("click", () => {
   añadir_nuevo_ejercicio_a_rutina();
