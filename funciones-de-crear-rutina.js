@@ -66,17 +66,21 @@ export function añadir_nuevo_ejercicio_a_rutina(){
 }
 
 export function limpiar_seccion_de_rutinas(){
-  const nombre_de_rutina = document.querySelector(".input-nombre-de-rutina");
-  nombre_de_rutina.value = "";
+    document.querySelector(".input-nombre-de-rutina").value = "";
 
-  const contenedor_de_ejercicios = document.getElementById("contenedor-de-ejercicios");
-  contenedor_de_ejercicios.innerHTML = " ";
+    input_nombre_ejercicio.value = "";
+    input_cantidad_de_series.value = "";
+    input_cantidad_de_reps.value = "";
+    input_cantidad_de_peso.value = "";
+    input_tiempo_de_descanso.value = "";
 
-  const titulo_de_contenedor_de_ejercicios = document.createElement("h3");
-  titulo_de_contenedor_de_ejercicios.innerText = "Ejercicios añadidos";
+    const contenedor_de_ejercicios = document.getElementById("contenedor-de-ejercicios");
+    contenedor_de_ejercicios.innerHTML = " ";
 
-  contenedor_de_ejercicios.appendChild(titulo_de_contenedor_de_ejercicios);
-  
-  indice_de_ejercicio = 0;
+    const titulo_de_contenedor_de_ejercicios = document.createElement("h3");
+    titulo_de_contenedor_de_ejercicios.innerText = "Ejercicios añadidos";
 
+    contenedor_de_ejercicios.appendChild(titulo_de_contenedor_de_ejercicios);
+    
+    indice_de_ejercicio = 0;
 }
