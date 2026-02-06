@@ -36,6 +36,10 @@ boton_para_guardar_rutina.addEventListener("click",  () => {
     return null;
   };
 
+  if (ejercicios_añadidos_a_rutina.length < 1){
+    alert("Añade ejercicios a la rutina, antes de guardarla");
+    return null;
+  }
   const rutina_completa = {nombre_de_rutina: nombre_de_rutina, ejercicios: ejercicios_añadidos_a_rutina};
   guardar_rutina_en_db(rutina_completa);
 })
