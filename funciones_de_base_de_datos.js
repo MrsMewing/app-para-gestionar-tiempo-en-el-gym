@@ -9,6 +9,8 @@ let base_de_datos_de_app_web = null;
 //se activa el evento si algo salio mal (muy raro de que pase, se activaria talvez si la version de la db no coindice con la guardada en memoria)
 solicitud_de_apertura_de_db.onerror = () => {
     alert("Ocurrio un error al intentar abrir la base de datos");
+
+    setTimeout(detener_animacion_de_espera, 1500);
 }
 
 //el evento se activa cuando se crea una nueva db o se actualiza la version
@@ -46,4 +48,32 @@ export function guardar_rutina_en_db(rutina_completa){
         alert("Ocurrio un error al guardar los datos " + evento);
         console.log(evento);
     }
+}
+
+export function obtener_rutinas_guardadas(nombre_de_rutina_objetivo){
+    return new Promise((resolve, reject) => {
+
+        const transaction = base_de_datos_de_app_web.transaction(["rutinas"]);
+
+        const almacen_de_rutinas = transaction.objectStore("rutinas");
+
+        const solicitud_para_obtener_rutina_guardada = almacen_de_rutinas.index("nombre_de_rutina").get(nombre_de_rutina_objetivo);
+        
+        solicitud_para_obtener_rutina_guardada.onerror = (event) => {
+
+            reject("Ocurrio un error " + event);
+            console.log(event);
+        };
+        solicitud_para_obtener_rutina_guardada.onsuccess = (event) => {
+            const resultado_de_solicitud = event.srcElement.result;
+
+            if (!resultado_de_solicitud){
+                reject("No existe ese valor");
+            }
+
+            resolve(resultado_de_solicitud);
+        };
+
+    })
+    
 }

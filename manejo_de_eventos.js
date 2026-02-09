@@ -1,5 +1,5 @@
 import { añadir_nuevo_ejercicio_a_rutina, boton_para_añadir_ejercicio_a_rutina, boton_para_guardar_rutina, boton_para_borrar_rutina, ejercicios_añadidos_a_rutina, limpiar_seccion_de_rutinas} from "./funciones-de-crear-rutina.js";
-import {guardar_rutina_en_db} from "./funciones_de_base_de_datos.js"
+import {guardar_rutina_en_db, obtener_rutinas_guardadas} from "./funciones_de_base_de_datos.js"
 
 const boton_para_cerrar_seccion_creacion_de_rutina = document.querySelector(".boton-x-seccion-para-crear-rutina");
 const boton_para_cerrar_seccion_de_rutinas_guardadas = document.querySelector(".boton-x-seccion-de-rutinas-guardadas");
@@ -20,6 +20,14 @@ document.querySelector(".home-btn.primary").addEventListener("click", () => {
 
   const seccion_de_rutinas_guadadas = document.querySelector(".seccion-de-rutinas-guardadas");
   seccion_de_rutinas_guadadas.classList.remove("hidden");
+
+  const nombre = prompt("Introduce el nombre de la rutina para buscarla: ");
+
+  obtener_rutinas_guardadas(nombre).then((resultado) => {
+    console.log(resultado);
+  }).catch((error) => {
+    console.error(error);
+  })
 })
 
 document.querySelector(".home-btn.secondary").addEventListener("click", () => {
