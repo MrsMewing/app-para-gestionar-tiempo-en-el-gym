@@ -20,14 +20,6 @@ document.querySelector(".home-btn.primary").addEventListener("click", () => {
 
   const seccion_de_rutinas_guadadas = document.querySelector(".seccion-de-rutinas-guardadas");
   seccion_de_rutinas_guadadas.classList.remove("hidden");
-
-  const nombre = prompt("Introduce el nombre de la rutina para buscarla: ");
-
-  obtener_rutinas_guardadas(nombre).then((resultado) => {
-    console.log(resultado);
-  }).catch((error) => {
-    console.error(error);
-  })
 })
 
 document.querySelector(".home-btn.secondary").addEventListener("click", () => {

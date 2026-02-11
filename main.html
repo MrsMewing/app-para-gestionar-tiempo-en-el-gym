@@ -295,7 +295,7 @@
     }
 
     .lista-rutinas {
-      max-height: 220px;
+      max-height: 180px;
       overflow-y: auto;
     }
 
@@ -345,6 +345,44 @@
     .texto-muted {
       text-align: center;
       color: var(--muted);
+    }
+
+    .card-header {
+      position: sticky;
+      top: 0;
+      background: var(--card);
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      z-index: 10;
+    }
+
+    .card-body {
+      max-height: 200px;
+      overflow-y: auto;
+      padding-right: 6px;
+    }
+
+    .detalle-rutina .card-body {
+      max-height: 260px;
+    }
+
+    .buscador-rutina {
+      display: flex;
+      gap: 8px;
+    }
+
+    .buscador-rutina input {
+      flex: 1;
+      margin-bottom: 0;
+    }
+
+    .btn-buscar {
+      padding: 0 14px;
+      border-radius: 12px;
+      border: none;
+      background: var(--primary);
+      font-size: 18px;
+      cursor: pointer;
     }
 
 
@@ -432,27 +470,35 @@
 
     <div class="card">
       <label>Buscar rutina</label>
-      <input type="text" placeholder="Ej: Pecho, Espalda, Piernas..." />
+
+      <div class="buscador-rutina">
+        <input type="text" placeholder="Ej: Pecho, Espalda..." />
+        <button class="btn-buscar">🔍</button>
+      </div>
     </div>
 
-    <div class="card lista-rutinas">
-      <h3>Rutinas guardadas</h3>
-      <div id="lista-rutinas">
 
+    <div class="card lista-rutinas">
+      <div class="card-header">
+        <h3>Rutinas guardadas</h3>
+      </div>
+
+      <div id="lista-rutinas" class="card-body">
         <div class="rutina-item activa">Pecho y Tríceps</div>
         <div class="rutina-item">Espalda y Bíceps</div>
         <div class="rutina-item">Piernas</div>
         <div class="rutina-item">Hombros</div>
         <div class="rutina-item">Full Body</div>
         <div class="rutina-item">Cardio + Abdomen</div>
-
       </div>
     </div>
 
     <div class="card detalle-rutina">
-      <h3>Detalle de la rutina</h3>
+      <div class="card-header">
+        <h3>Detalle de la rutina</h3>
+      </div>
 
-      <div id="detalle-rutina">
+      <div id="detalle-rutina" class="card-body">
         <h4>Pecho y Tríceps</h4>
 
         <div class="ejercicio-detalle">
@@ -478,7 +524,6 @@
           <p>Peso: 25 kg</p>
           <p>Descanso: 45 s</p>
         </div>
-
       </div>
     </div>
 
