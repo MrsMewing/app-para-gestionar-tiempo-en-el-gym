@@ -289,6 +289,65 @@
       margin-top: 6px;
     }
 
+    .titulo-rutinas {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .lista-rutinas {
+      max-height: 220px;
+      overflow-y: auto;
+    }
+
+    #lista-rutinas {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .rutina-item {
+      background: #020617;
+      padding: 12px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .rutina-item:hover {
+      background: #1e293b;
+    }
+
+    .rutina-item.activa {
+      border-left: 5px solid var(--primary);
+    }
+
+    .detalle-rutina {
+      max-height: 300px;
+      overflow-y: auto;
+    }
+
+    .ejercicio-detalle {
+      background: #020617;
+      padding: 12px;
+      border-radius: 12px;
+      margin-bottom: 10px;
+    }
+
+    .ejercicio-detalle h4 {
+      margin-bottom: 6px;
+    }
+
+    .ejercicio-detalle p {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .texto-muted {
+      text-align: center;
+      color: var(--muted);
+    }
+
+
     @media (min-width: 600px) {
       body {
         max-width: 480px;
@@ -368,9 +427,65 @@
   <section class="seccion-de-rutinas-guardadas">
 
     <button class="boton-x-seccion-de-rutinas-guardadas">&times;</button>
-    
-    <h1>Selecciona una de las rutinas guardadas</h1>
+
+    <h2 class="titulo-rutinas">📋 Selecciona tu rutina</h2>
+
+    <div class="card">
+      <label>Buscar rutina</label>
+      <input type="text" placeholder="Ej: Pecho, Espalda, Piernas..." />
+    </div>
+
+    <div class="card lista-rutinas">
+      <h3>Rutinas guardadas</h3>
+      <div id="lista-rutinas">
+
+        <div class="rutina-item activa">Pecho y Tríceps</div>
+        <div class="rutina-item">Espalda y Bíceps</div>
+        <div class="rutina-item">Piernas</div>
+        <div class="rutina-item">Hombros</div>
+        <div class="rutina-item">Full Body</div>
+        <div class="rutina-item">Cardio + Abdomen</div>
+
+      </div>
+    </div>
+
+    <div class="card detalle-rutina">
+      <h3>Detalle de la rutina</h3>
+
+      <div id="detalle-rutina">
+        <h4>Pecho y Tríceps</h4>
+
+        <div class="ejercicio-detalle">
+          <h4>💪 Press banca</h4>
+          <p>Series: 4</p>
+          <p>Reps: 10</p>
+          <p>Peso: 70 kg</p>
+          <p>Descanso: 60 s</p>
+        </div>
+
+        <div class="ejercicio-detalle">
+          <h4>🏋️ Fondos</h4>
+          <p>Series: 3</p>
+          <p>Reps: 12</p>
+          <p>Peso: Peso corporal</p>
+          <p>Descanso: 45 s</p>
+        </div>
+
+        <div class="ejercicio-detalle">
+          <h4>💥 Extensión de tríceps</h4>
+          <p>Series: 3</p>
+          <p>Reps: 12</p>
+          <p>Peso: 25 kg</p>
+          <p>Descanso: 45 s</p>
+        </div>
+
+      </div>
+    </div>
+
+    <button class="btn-primary full">▶ Empezar entrenamiento</button>
+
   </section>
+
 
   <!-- HEADER ENTRENAMIENTO -->
   <header class="hidden">
