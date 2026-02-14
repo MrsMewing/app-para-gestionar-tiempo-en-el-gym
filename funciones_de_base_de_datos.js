@@ -50,7 +50,7 @@ export function guardar_rutina_en_db(rutina_completa){
     }
 }
 
-export function obtener_rutinas_guardadas(nombre_de_rutina_objetivo){
+export function obtener_rutina_guardada(nombre_de_rutina_objetivo){
     return new Promise((resolve, reject) => {
 
         const transaction = base_de_datos_de_app_web.transaction(["rutinas"]);
@@ -68,7 +68,7 @@ export function obtener_rutinas_guardadas(nombre_de_rutina_objetivo){
             const resultado_de_solicitud = event.srcElement.result;
 
             if (!resultado_de_solicitud){
-                reject("No existe ese valor");
+                reject("No existe esa rutina");
             }
 
             resolve(resultado_de_solicitud);
