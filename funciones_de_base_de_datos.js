@@ -32,22 +32,24 @@ solicitud_de_apertura_de_db.onsuccess = (event) => {
 export function guardar_rutina_en_db(rutina_completa){
     iniciar_animacion_de_espera();
 
+    return new Promise((resolve, reject) => {
     let transaccion = base_de_datos_de_app_web.transaction(["rutinas"], "readwrite",);
 
     const almacen_de_rutinas = transaccion.objectStore("rutinas");
 
     const solicitud_para_añadir_datos_a_almacen = almacen_de_rutinas.add(rutina_completa);
 
-    solicitud_para_añadir_datos_a_almacen.onsuccess = () => {
+    solicitud_para_añadir_datos_a_almacen.onsuccess = (event) => {
         detener_animacion_de_espera();
         limpiar_seccion_de_rutinas();
-        alert("Datos guardados correctamente");
+        resolve("Datos guardados correctamente!");
     }
     solicitud_para_añadir_datos_a_almacen.onerror = (evento) => {
         detener_animacion_de_espera();
-        alert("Ocurrio un error al guardar los datos " + evento);
-        console.log(evento);
-    }
+        limpiar_seccion_de_rutinas();
+        reject(evento);
+    }  
+    })
 }
 
 export function obtener_rutina_guardada(nombre_de_rutina_objetivo){

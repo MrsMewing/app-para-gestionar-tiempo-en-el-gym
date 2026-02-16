@@ -77,7 +77,14 @@ boton_para_guardar_rutina.addEventListener("click",  () => {
     return null;
   }
   const rutina_completa = {nombre_de_rutina: nombre_de_rutina, ejercicios: ejercicios_añadidos_a_rutina};
-  guardar_rutina_en_db(rutina_completa);
+
+  guardar_rutina_en_db(rutina_completa)
+  .then((mensaje_de_base_de_datos) => {
+    alert(mensaje_de_base_de_datos);
+  }).catch( (informacion_de_error) => {
+    alert("La rutina ya existe con ese nombre, elige otro (mas info en la consola)")
+    console.error(informacion_de_error);
+  });
 })
 
 boton_para_borrar_rutina.addEventListener("click", () => {
